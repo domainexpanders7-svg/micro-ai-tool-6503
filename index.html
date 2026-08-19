@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Power Tool 6503</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html, body { height:100%; font-family:'Inter',sans-serif; background:#111; color:#eee; overflow-x:hidden; }
+    a { color:inherit; text-decoration:none; }
+
+    /* Glassmorphism utilities */
+    .glass {
+      background: rgba(255,255,255,0.08);
+      border-radius: 1rem;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* Layout */
+    header, footer { padding:0.5rem 1rem; text-align:center; }
+    #ad-slot-top, #ad-slot-bottom {
+      width:100%; max-width:960px; margin:0.5rem auto;
+      padding:0.8rem; background:#222; border-radius:0.5rem;
+      color:#aaa; font-size:0.9rem;
+    }
+    main { flex:1; display:flex; justify-content:center; align-items:center; padding:1rem; }
+    .container { width:100%; max-width:800px; padding:1rem; }
+    .card { padding:2rem; margin-top:1rem; transition:transform .3s ease,opacity .3s ease; }
+    .card:hover { transform:translateY(-5px); opacity:0.98; }
+
+    textarea { width:100%; height:120px; resize:vertical; padding:0.8rem; border:none; border-radius:0.5rem; background:rgba(255,255,255,0.06); color:#eee; font-size:1rem; }
+    textarea:focus { outline:none; background:rgba(255,255,255,0.09); }
+
+    button {
+      margin-top:1rem; padding:0.8rem 1.5rem; border:none;
+      background:rgba(255,255,255,0.12); color:#fff;
+      font-weight:600; border-radius:0.5rem; cursor:pointer;
+      transition:background .3s ease;
+    }
+    button:hover { background:rgba(255,255,255,0.2); }
+
+    .output { margin-top:1.5rem; min-height:80px; padding:1rem; border-radius:0.5rem; background:rgba(255,255,255,0.05); font-family:monospace; white-space:pre-wrap; }
+
+    /* Responsive */
+    @media (max-width:600px){
+      .card { padding:1.5rem; }
+      textarea { height:100px; }
+    }
+  </style>
+</head>
+<body class="glass">
+  <header>
+    <h1>AI Power Tool 6503</h1>
+    <div id="ad-slot-top" class="glass">[Ad Slot – Top Banner Placeholder]</div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="card glass">
+        <label for="prompt"><strong>Enter your prompt:</strong></label>
+        <textarea id="prompt" placeholder="Ask anything..."></textarea>
+        <button id="processBtn">Process</button>
+        <div id="output" class="output glass"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div id="ad-slot-bottom" class="glass">[Ad Slot – Bottom Banner Placeholder]</div>
+    <p style="margin-top:0.5rem;font-size:0.8rem;color:#777;">© 2026 AI Power Tool 6503</p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('processBtn');
+    const promptEl = document.getElementById('prompt');
+    const outputEl = document.getElementById('output');
+
+    // Sample AI responses (in a real app, you'd call an API)
+    const sampleResponses = [
+      "I'm analyzing your request... Done! Here's a concise answer.",
+      "Processing... I've generated a detailed explanation for you.",
+      "Hold on... Your query has been interpreted, and here's the result.",
+      "Just a moment... I've crafted a response based on the data you provided.",
+      "Thinking... I've completed the task. Take a look!"
+    ];
+
+    function typeEffect(text, element, speed=30) {
+      element.textContent = '';
+      let i = 0;
+      const interval = setInterval(() => {
+        element.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(interval);
+      }, speed);
+    }
+
+    btn.addEventListener('click', () => {
+      const userPrompt = promptEl.value.trim();
+      if (!userPrompt) {
+        typeEffect('⚠️ Please enter a prompt before processing.', outputEl);
+        return;
+      }
+
+      // Show loading state
+      outputEl.textContent = '⏳ Processing...';
+      btn.disabled = true;
+
+      // Simulate async AI processing
+      setTimeout(() => {
+        const randomResponse = sampleResponses[Math.floor(Math.random()*sampleResponses.length)];
+        const finalMessage = `🧠 AI Response:\n\n${randomResponse}\n\nYour prompt was: "${userPrompt}"`;
+        typeEffect(finalMessage, outputEl);
+        btn.disabled = false;
+      }, 1500); // simulate 1.5s latency
+    });
+  </script>
+</body>
+</html>
